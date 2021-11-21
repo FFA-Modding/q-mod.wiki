@@ -1,9 +1,9 @@
 Welcome to the Q-Mod wiki!
 
 ## Summary
-- `1   >` [How to install the patches?](https://github.com/FFA-Modding/q-mod/wiki/1---How-to-install-the-patches%3F)
-- `1.1 >` How to install with HEN?
-- `1.2 >` How to install with CFW?
+- `1   >` **[How to install the patches?](https://github.com/FFA-Modding/q-mod/wiki/1---How-to-install-the-patches%3F)**
+- `1.1 >` **[How to install with HEN?](https://github.com/FFA-Modding/q-mod/wiki/1---How-to-install-the-patches%3F#11-how-to-install-with-hen-easy-but-may-not-work)**
+- `1.2 >` **[How to install with CFW?](https://github.com/FFA-Modding/q-mod/wiki/1---How-to-install-the-patches%3F#12-how-to-install-with-cfw-harder-but-recommended)**
 - `2   >` Mod the game
 - `2.1 >` Required softwares
 - `3     >` Documentation
