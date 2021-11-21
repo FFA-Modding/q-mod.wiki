@@ -1,7 +1,7 @@
 Welcome to the Q-Mod wiki!
 
 ## Summary
-- `1   >` How to install the patches?
+- `1\ \ \ >` How to install the patches?
 - `1.1 >` How to install with HEN?
 - `1.2 >` How to install with CFW?
 - `2   >` Mod the game
