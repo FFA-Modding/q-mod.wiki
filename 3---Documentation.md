@@ -12,7 +12,7 @@ These files are hyperlinked (handled or connected) and can communicate. Their fu
 What is the Global.Lua ? You can find this file into the levels scripts (`\assets\levels\{LEVEL}_pvp\scripts\global.lua`)  
 This file contains mainly the weapons priority on this planet. Basically these are all the same on all the levels.  
 The weapon priority is the order in which you'll find in the modules.
-`lua
+```lua
 ---------------------
 -- Weapon Pool 
 ---------------------
@@ -29,4 +29,4 @@ set_unlockable_weapon_priority(WPN_TIMEFIELD, 1) -- Set the Time-bomb to unlocke
 --set_unlockable_weapon_priority(WPN_CRITTER_STRIKE, 1)
 
 set_defense_available(WPN_PLASMA_BARRICADE, get_defense_allowed(WPN_PLASMA_BARRICADE))
-`
+```
