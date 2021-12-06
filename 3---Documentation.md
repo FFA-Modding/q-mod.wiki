@@ -7,7 +7,111 @@ What are the general game scripts?
 The general game scripts are the `universal_global.lua` files.  
 These files are hyperlinked (handled or connected) and can communicate. Their functions are reusable and their methods too.  
 
-# 3.2 > Locale Level Scripts
+### 3.1.1 > UNIVERSAL_GLOBAL.LUA
+
+What's in the Universal Global? Well, you'll mainly find the "global" settings and codes for the game, for example this kind of codes:
+```lua
+enable_end_game = false -- -- whether we are ready to end the current level
+global_cameFromPhoenix = false -- whether the last load was from the phoenix
+PvPLevelCheck = false -- whether the current level is a PVP level
+pvp_global_forfeit = false -- whether the destruction of generators is due to a forfeit (for VO)
+``` Or this kind:
+```lua
+-- --------------------------- EnableHeroes ------------------------------ --
+function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
+	
+  if (restoreHeroCam == nil) then 
+    restoreHeroCam = true
+  end
+  
+  if (enableRadar == nil) then 
+    enableRadar = true 
+  end 
+  
+  if ((global_curLevelPhoenix ~= nil) and (global_curLevelPhoenix)) then 
+    enableRadar = false
+  end 
+  
+  if (restoreHeroCam) then 
+    activate_hero_cam()
+  end
+  
+  if ((enableEnemies == nil) or (enableEnemies)) then 
+    disable_enemy_awareness(false)
+    UnPauseInvasion()
+  end 
+  
+  --hero_enable_pad()
+  protagonist_force_stand_all(false)
+  hero_lockout_all(false)
+  set_hud_fader(true)
+  --set_gameplay_cinematic_active(false)
+  if (enableRadar) then 
+    radar_enable()
+  end 
+  
+end -- end EnableHeroes
+``` but the codes you'll want to work on is mainly the global player references, everything that touch the players.
+```lua
+-- -------------------------- LandingSeq_GoToOpeningViewCam -------------- --
+function LandingSeq_GoToOpeningViewCam(p1_index, p2_index, focusPosArray, heroArray, ratchetWrench, 
+                      aphelion, openingViewCam, callback, doEnableHeroes, doEndCine, volRadarDisable)
+
+  if (doEnableHeroes == nil) then 
+    doEnableHeroes = true 
+  end 
+  if (doEndCine == nil) then 
+    doEndCine = doEnableHeroes
+  end
+  
+  local heroes = {get_ratchet(), get_ratchet(), get_qwark(), get_clank()}
+  
+  fade_to_black(0.5)
+  on_elapsed(0.5, function()
+    if (ShowHeroTurrets ~= nil) then 
+      ShowHeroTurrets()
+    end
+    if (doEndCine) then 
+      end_cine()
+    end
+    hide(ratchetWrench)
+    local i;
+    for i = 1, #heroArray, 1 do 
+      hide(heroArray[i])
+    end 
+    -- bring the heroes into position 
+    warp(heroes[p1_index], focusPosArray[1], true, false, false, false)
+    if ((p2_index ~= nil) and (p2_index > 0)) then 
+      warp(heroes[p2_index], focusPosArray[2], true, false, false, false)
+    end
+    
+		if openingViewCam ~= nil then
+			fade_from_black(0.5)
+			ActivateCamera(openingViewCam)
+		end
+    if (doEnableHeroes) then 
+      on_elapsed(0.25, function()
+        set_hud_fader(true)
+        if (volRadarDisable ~= nil) then 
+          on_hero_exit(volRadarDisable, function()
+            radar_enable()
+            DeactivateCamera()
+            unset_event()
+          end)
+          EnableHeroes(false, true, false)
+        else
+          EnableHeroes(false)
+        end
+      end)
+    end
+    if (callback ~= nil) then   
+      on_elapsed(0.5, callback)
+    end
+  end)
+end -- end LandingSeq_GoToOpeningViewCam
+``` As you can see, there is a `EnableHeroes(false, true, false)`, each boolean is a character. If you put one more Ratchet in the game (for example in the local variable `local heroes = {get_ratchet(), get_ratchet(), get_qwark(), get_clank()}` we created 2 Ratchets. To enable them, you'll have to set 3 false and one `true` (**NOT SURE OF THIS, TESTS NEEDED.**).
+
+## 3.2 > Locale Level Scripts
 
 What are the locale level scripts?  
 The locale level scripts are the `global.lua`, `zone_whitebox_gameplay.lua` and `herosetup.lua`
