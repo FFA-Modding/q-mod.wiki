@@ -15,7 +15,8 @@ enable_end_game = false -- -- whether we are ready to end the current level
 global_cameFromPhoenix = false -- whether the last load was from the phoenix
 PvPLevelCheck = false -- whether the current level is a PVP level
 pvp_global_forfeit = false -- whether the destruction of generators is due to a forfeit (for VO)
-``` Or this kind:
+```
+Or this kind:
 ```lua
 -- --------------------------- EnableHeroes ------------------------------ --
 function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
