@@ -52,7 +52,8 @@ function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
   end 
   
 end -- end EnableHeroes
-``` but the codes you'll want to work on is mainly the global player references, everything that touch the players.
+```
+but the codes you'll want to work on is mainly the global player references, everything that touch the players.
 ```lua
 -- -------------------------- LandingSeq_GoToOpeningViewCam -------------- --
 function LandingSeq_GoToOpeningViewCam(p1_index, p2_index, focusPosArray, heroArray, ratchetWrench, 
@@ -110,7 +111,8 @@ function LandingSeq_GoToOpeningViewCam(p1_index, p2_index, focusPosArray, heroAr
     end
   end)
 end -- end LandingSeq_GoToOpeningViewCam
-``` As you can see, there is a `EnableHeroes(false, true, false)`, each boolean is a character. If you put one more Ratchet in the game (for example in the local variable `local heroes = {get_ratchet(), get_ratchet(), get_qwark(), get_clank()}` we created 2 Ratchets. To enable them, you'll have to set 3 false and one `true` (**NOT SURE OF THIS, TESTS NEEDED.**).
+```
+As you can see, there is a `EnableHeroes(false, true, false)`, each boolean is a character. If you put one more Ratchet in the game (for example in the local variable `local heroes = {get_ratchet(), get_ratchet(), get_qwark(), get_clank()}` we created 2 Ratchets. To enable them, you'll have to set 3 false and one `true` (**NOT SURE OF THIS, TESTS NEEDED.**).
 
 ## 3.2 > Locale Level Scripts
 
