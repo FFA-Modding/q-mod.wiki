@@ -11,10 +11,10 @@ These files are hyperlinked (handled or connected) and can communicate. Their fu
 
 What's in the Universal Global? Well, you'll mainly find the "global" settings and codes for the game, for example this kind of codes:
 ```lua
-enable_end_game = false -- -- whether we are ready to end the current level
-global_cameFromPhoenix = false -- whether the last load was from the phoenix
-PvPLevelCheck = false -- whether the current level is a PVP level
-pvp_global_forfeit = false -- whether the destruction of generators is due to a forfeit (for VO)
+enable_end_game = Boolean -- whether we are ready to end the current level
+global_cameFromPhoenix = Boolean -- whether the last load was from the phoenix
+PvPLevelCheck = Boolean -- whether the current level is a PVP level
+pvp_global_forfeit = Boolean -- whether the destruction of generators is due to a forfeit (for VO)
 ```
 Or this kind:
 ```lua
@@ -23,11 +23,11 @@ function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
 	
   if (restoreHeroCam == nil) then 
     restoreHeroCam = true
-  end
+  end -- Check is the camera of hero isn't restored (angle reseted)
   
   if (enableRadar == nil) then 
     enableRadar = true 
-  end 
+  end -- check if the radar phase is on
   
   if ((global_curLevelPhoenix ~= nil) and (global_curLevelPhoenix)) then 
     enableRadar = false
@@ -35,12 +35,12 @@ function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
   
   if (restoreHeroCam) then 
     activate_hero_cam()
-  end
+  end -- Check if hero cam is, then enable the camera of the hero, for example change from a cinematic to a gameplay camera
   
   if ((enableEnemies == nil) or (enableEnemies)) then 
     disable_enemy_awareness(false)
     UnPauseInvasion()
-  end 
+  end -- Check if enemies are enabled or not, returns a round of attacks
   
   --hero_enable_pad()
   protagonist_force_stand_all(false)
@@ -49,7 +49,7 @@ function EnableHeroes(restoreHeroCam, enableEnemies, enableRadar)
   --set_gameplay_cinematic_active(false)
   if (enableRadar) then 
     radar_enable()
-  end 
+  end  -- if radar boolean enabler is on, then enable radar
   
 end -- end EnableHeroes
 ```
